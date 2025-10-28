@@ -1,0 +1,421 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Modern Custom Styles */
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #0ea5e9 #1e293b;
+  }
+  
+  *::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  *::-webkit-scrollbar-track {
+    background: #1e293b;
+  }
+  
+  *::-webkit-scrollbar-thumb {
+    background: #0ea5e9;
+  }
+}
+
+/* Logo Glow Effects */
+@layer components {
+  .logo-glow {
+    filter: drop-shadow(0 0 10px rgba(14, 165, 233, 0.5)) 
+            drop-shadow(0 0 20px rgba(14, 165, 233, 0.3)) 
+            drop-shadow(0 0 30px rgba(14, 165, 233, 0.2));
+    transition: all 0.3s ease;
+  }
+  
+  .logo-glow:hover {
+    filter: drop-shadow(0 0 15px rgba(14, 165, 233, 0.8)) 
+            drop-shadow(0 0 30px rgba(14, 165, 233, 0.5)) 
+            drop-shadow(0 0 45px rgba(14, 165, 233, 0.3));
+    transform: scale(1.05);
+  }
+  
+  @keyframes logo-float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    25% { transform: translateY(-2px) rotate(1deg); }
+    50% { transform: translateY(-1px) rotate(0deg); }
+    75% { transform: translateY(-2px) rotate(-1deg); }
+  }
+  
+  @keyframes logo-pulse-glow {
+    0%, 100% { 
+      box-shadow: 0 0 20px rgba(14, 165, 233, 0.4), 
+                  0 0 40px rgba(14, 165, 233, 0.2),
+                  0 0 60px rgba(14, 165, 233, 0.1);
+    }
+    50% { 
+      box-shadow: 0 0 30px rgba(14, 165, 233, 0.6), 
+                  0 0 60px rgba(14, 165, 233, 0.4),
+                  0 0 90px rgba(14, 165, 233, 0.2);
+    }
+  }
+  
+  .animate-logo-float {
+    animation: logo-float 4s ease-in-out infinite;
+  }
+  
+  .animate-logo-float:hover {
+    animation-play-state: paused;
+  }
+  
+  .logo-container {
+    position: relative;
+  }
+  
+  .logo-container::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    background: conic-gradient(from 0deg, transparent, rgba(14, 165, 233, 0.3), transparent, rgba(212, 70, 239, 0.3), transparent);
+    border-radius: 50%;
+    animation: logo-pulse-glow 3s ease-in-out infinite;
+    z-index: -1;
+    opacity: 0.7;
+  }
+  
+  .logo-container:hover::before {
+    animation-duration: 1.5s;
+    opacity: 1;
+  }
+  
+  *::-webkit-scrollbar-thumb {
+    background: #0ea5e9;
+    border-radius: 4px;
+  }
+  
+  *::-webkit-scrollbar-thumb:hover {
+    background: #0284c7;
+  }
+  
+  body {
+    font-family: 'Inter', 'Exo 2', sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+    min-height: 100vh;
+  }
+  
+  .gaming-font {
+    font-family: 'Orbitron', monospace;
+  }
+  
+  .modern-font {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  /* Modern Button Styles */
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white font-semibold py-3 px-6 rounded-lg transform transition-all duration-200 hover:scale-105 active:scale-95 shadow-card hover:shadow-card-hover;
+  }
+  
+  .btn-secondary {
+    @apply bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 text-white font-semibold py-3 px-6 rounded-lg transform transition-all duration-200 hover:scale-105 active:scale-95 shadow-card hover:shadow-card-hover;
+  }
+  
+  .btn-outline {
+    @apply border-2 border-primary-500 text-primary-400 hover:bg-primary-500 hover:text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200 hover:scale-105;
+  }
+  
+  /* Modern Card Styles */
+  .modern-card {
+    @apply bg-gradient-to-br from-dark-100 to-dark-200 rounded-xl border border-dark-300 backdrop-blur-sm shadow-card hover:shadow-card-hover transition-all duration-300 transform hover:scale-105;
+  }
+  
+  .game-card {
+    @apply modern-card p-6 overflow-hidden relative;
+  }
+  
+  .game-card::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-primary-500/10 via-accent-500/10 to-primary-500/10 opacity-0 transition-opacity duration-300;
+    border-radius: inherit;
+  }
+  
+  .game-card:hover::before {
+    @apply opacity-100;
+  }
+  
+  /* Modern Input Styles */
+  .input-field {
+    @apply bg-dark-100 border border-dark-300 rounded-lg px-4 py-3 text-white placeholder-dark-400 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all duration-200;
+  }
+  
+  /* Glass Effect - Subtle */
+  .glass-effect {
+    @apply bg-dark-100/50 backdrop-blur-md border border-dark-300/30;
+  }
+  
+  /* Logo Animation */
+  .logo-container {
+    @apply relative inline-block;
+  }
+  
+  .logo-glow {
+    @apply drop-shadow-lg hover:drop-shadow-2xl transition-all duration-300;
+    filter: drop-shadow(0 0 20px rgba(14, 165, 233, 0.3));
+  }
+  
+  .logo-glow:hover {
+    filter: drop-shadow(0 0 30px rgba(14, 165, 233, 0.5));
+  }
+}
+
+@layer utilities {
+  /* Modern Text Effects */
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary-400 via-accent-400 to-primary-400 bg-clip-text text-transparent;
+  }
+  
+  .text-glow-subtle {
+    text-shadow: 0 0 10px rgba(14, 165, 233, 0.3);
+  }
+  
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+  
+  /* Hide Scrollbar */
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Floating Elements */
+  .floating-element {
+    @apply animate-float;
+  }
+  
+  /* Modern Backgrounds */
+  .bg-modern {
+    @apply bg-gradient-to-br from-game-dark via-dark-100 to-dark-200;
+  }
+  
+  /* Performance optimized animations */
+  .optimized-animation {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+  
+  /* Snake Game Grid */
+  .snake-grid {
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    gap: 0;
+  }
+  
+  /* Modern Hover Effects */
+  .hover-lift {
+    @apply transition-all duration-300 hover:scale-105 hover:shadow-card-hover;
+  }
+  
+  .hover-glow {
+    @apply transition-all duration-300 hover:shadow-glow;
+  }
+  
+  /* Settings Panel */
+  .settings-panel {
+    @apply bg-gradient-to-br from-dark-100 to-dark-200 rounded-xl border border-dark-300 backdrop-blur-md shadow-card;
+  }
+  
+  /* Icon Containers */
+  .icon-container {
+    @apply flex items-center justify-center w-12 h-12 rounded-lg bg-gradient-to-br from-primary-500 to-primary-600 text-white shadow-card hover:shadow-card-hover transition-all duration-200 hover:scale-105;
+  }
+  
+  .icon-container-accent {
+    @apply flex items-center justify-center w-12 h-12 rounded-lg bg-gradient-to-br from-accent-500 to-accent-600 text-white shadow-card hover:shadow-card-hover transition-all duration-200 hover:scale-105;
+  }
+  
+  .icon-container-success {
+    @apply flex items-center justify-center w-12 h-12 rounded-lg bg-gradient-to-br from-success-500 to-success-600 text-white shadow-card hover:shadow-card-hover transition-all duration-200 hover:scale-105;
+  }
+}
+
+@layer components {
+  .neon-border {
+    @apply border-2 border-neon-blue shadow-lg;
+    box-shadow: 0 0 10px theme('colors.neon-blue');
+  }
+  
+  .neon-text {
+    @apply text-neon-blue;
+    text-shadow: 0 0 10px currentColor;
+  }
+  
+  .game-card {
+    @apply bg-gradient-to-br from-gray-800 to-gray-900 rounded-lg border border-gray-700 hover:border-neon-blue transition-all duration-300 transform hover:scale-105;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  }
+  
+  .game-card:hover {
+    box-shadow: 0 8px 25px rgba(0, 240, 255, 0.3);
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-to-r from-neon-blue to-neon-purple text-white font-semibold py-3 px-6 rounded-lg transform transition-all duration-200 hover:scale-105 active:scale-95;
+    box-shadow: 0 4px 15px rgba(0, 240, 255, 0.3);
+  }
+  
+  .btn-primary:hover {
+    box-shadow: 0 6px 20px rgba(0, 240, 255, 0.5);
+  }
+  
+  .input-field {
+    @apply bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:border-neon-blue focus:ring-2 focus:ring-neon-blue focus:ring-opacity-50 transition-all duration-200;
+  }
+  
+  .glass-effect {
+    @apply bg-gray-900 bg-opacity-50 backdrop-blur-md border border-gray-700;
+  }
+  
+  .hero-glow {
+    background: radial-gradient(circle at 25% 25%, rgba(0, 240, 255, 0.1) 0%, transparent 50%), 
+                radial-gradient(circle at 75% 75%, rgba(191, 0, 255, 0.1) 0%, transparent 50%);
+  }
+  
+  .card-glow {
+    @apply relative overflow-hidden;
+  }
+  
+  .card-glow::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-neon-blue via-neon-purple to-neon-pink opacity-0 transition-opacity duration-300;
+    border-radius: inherit;
+    padding: 1px;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
+  
+  .card-glow:hover::before {
+    @apply opacity-100;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px currentColor;
+  }
+  
+  .text-glow-sm {
+    text-shadow: 0 0 5px currentColor, 0 0 10px currentColor;
+  }
+  
+  .text-glow-lg {
+    text-shadow: 0 0 20px currentColor, 0 0 40px currentColor, 0 0 60px currentColor;
+  }
+  
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-neon-blue via-neon-purple to-neon-pink bg-clip-text text-transparent;
+  }
+  
+  .floating-orb {
+    @apply absolute rounded-full blur-3xl animate-float;
+  }
+  
+  .floating-orb-1 {
+    @apply floating-orb w-80 h-80 bg-neon-blue opacity-10 -top-40 -right-40;
+  }
+  
+  .floating-orb-2 {
+    @apply floating-orb w-80 h-80 bg-neon-purple opacity-10 -bottom-40 -left-40;
+    animation-delay: 2s;
+  }
+  
+  .floating-orb-3 {
+    @apply floating-orb w-96 h-96 bg-neon-green opacity-5 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2;
+    animation-delay: 1s;
+  }
+  
+  /* Performance-optimized classes for low-end devices */
+  .optimized-mode * {
+    /* Disable GPU-intensive effects */
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+    filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+      box-shadow: none !important;
+      text-shadow: none !important;
+    }
+  }
+  
+  .low-end-game-card {
+    @apply bg-gray-800 rounded-lg border border-gray-600 hover:border-gray-500;
+    transition: border-color 0.2s ease;
+  }
+  
+  .low-end-btn {
+    @apply bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg;
+    transition: background-color 0.2s ease;
+  }
+  
+  .reduced-motion {
+    animation-duration: 0.01s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01s !important;
+  }
+  
+  .will-change-auto {
+    will-change: auto;
+  }
+  
+  .gpu-optimized {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+  
+  /* Memory-efficient gradients */
+  .simple-gradient {
+    @apply bg-gradient-to-r from-blue-600 to-purple-600;
+  }
+  
+  /* Lightweight animations */
+  .fade-in-fast {
+    animation: fadeIn 0.2s ease-in-out;
+  }
+  
+  .slide-up-fast {
+    animation: slideUp 0.2s ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes slideUp {
+    from { transform: translateY(10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  
+  /* Snake Game Grid */
+  .snake-grid {
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    gap: 0;
+  }
